@@ -1,0 +1,21 @@
+# Secret files
+.env
+*.env
+
+# Backend
+InventorySystem.API/appsettings.json
+**/bin/
+**/obj/
+
+# Angular
+inventory-frontend/node_modules/
+inventory-frontend/dist/
+inventory-frontend/.angular/
+
+# VS Code
+.vscode/
+.vs/
+
+# OS
+.DS_Store
+Thumbs.db

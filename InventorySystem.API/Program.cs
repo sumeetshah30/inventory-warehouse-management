@@ -49,4 +49,37 @@ app.UseSwagger(); app.UseSwaggerUI();
 app.UseCors("AllowAngular");
 app.UseAuthentication(); app.UseAuthorization();
 app.MapControllers();
+
+// Seed default users
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    
+    if (!db.Users.Any())
+    {
+        db.Users.AddRange(
+            new InventorySystem.API.Models.User
+            {
+                Name = "Admin User",
+                Email = "admin@inventory.com",
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123"),
+                Role = InventorySystem.API.Models.UserRole.Admin,
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow
+            },
+            new InventorySystem.API.Models.User
+            {
+                Name = "Manager User",
+                Email = "manager@inventory.com",
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword("Manager@123"),
+                Role = InventorySystem.API.Models.UserRole.Manager,
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow
+            }
+        );
+        db.SaveChanges();
+        Console.WriteLine("✅ Default users seeded!");
+    }
+}
+
 app.Run();
