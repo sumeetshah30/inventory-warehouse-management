@@ -78,13 +78,7 @@ npm install
 ng serve
 ```
 
-### Default Login
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | admin@inventory.com | Admin@123 |
-| Manager | manager@inventory.com | Manager@123 |
 
----
 
 ## 🛠️ Tech Stack
 
